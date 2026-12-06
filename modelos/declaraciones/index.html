@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS 90 Cartelería</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#202820;background:#f2f5f2}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:25px;margin:0}h1 span{color:#16804b}.sub{color:#68756c;font-size:13px;margin-top:5px}
+.tag{background:#176b45;color:white;border-radius:20px;padding:8px 12px;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:18px;align-items:start}
+.panel{background:white;border:1px solid #dce5dd;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #183b2410}
+h2{font-size:16px;margin:0 0 13px}label{display:block;font-size:12px;font-weight:bold;color:#58645b;margin:12px 0 5px}
+input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid #cbd7cd;border-radius:8px;background:white;color:#202820}
+textarea{resize:vertical}input[type=color]{height:42px;padding:4px}
+button{font-weight:bold;border:0;border-radius:9px;padding:11px 13px;cursor:pointer}
+button:focus,input:focus,textarea:focus,select:focus{outline:2px solid #53a879;outline-offset:2px}
+.primary{background:#176b45;color:white}.secondary{background:#edf2ee;color:#24352a;border:1px solid #d5dfd7}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.formats button.active,.swatch.active{outline:2px solid #176b45;outline-offset:2px}
+.palette{display:flex;gap:10px;align-items:center}.swatch{width:34px;height:34px;padding:0;border:2px solid #d4ddd5}
+.preview{position:sticky;top:15px}.canvas-wrap{max-width:540px;margin:auto}canvas{width:100%;height:auto;display:block;border-radius:5px;box-shadow:0 5px 22px #142b1b20;background:#00683f}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.hint{font-size:11px;color:#718075;line-height:1.5}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px}.check input{width:17px}.check label{margin:0}
+footer{text-align:center;color:#748078;font-size:11px;padding:15px}
+@media(max-width:760px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.preview{position:static}.canvas-wrap{max-width:460px}header{align-items:flex-start}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>PS 90 <span>CARTELERÍA</span></h1><div class="sub">Taller de diseño y comunicación · Rivera</div></div><div class="tag">PLANTILLA 01</div></header>
+<div class="layout">
+<section>
+<div class="panel">
+<h2>1. Formato</h2>
+<div class="grid3 formats">
+<button class="secondary" data-format="square">Cuadrado<br><small>1:1</small></button>
+<button class="secondary active" data-format="portrait">Instagram<br><small>4:5</small></button>
+<button class="secondary" data-format="story">Historia<br><small>9:16</small></button>
+</div>
+<h2 style="margin-top:18px">2. Fondo</h2>
+<div class="palette">
+<button class="swatch active" data-color="#00683f" style="background:#00683f" aria-label="Verde"></button>
+<button class="swatch" data-color="#087447" style="background:#087447" aria-label="Verde claro"></button>
+<button class="swatch" data-color="#174c36" style="background:#174c36" aria-label="Verde oscuro"></button>
+<button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="Blanco"></button>
+<button class="swatch" data-color="#152c24" style="background:#152c24" aria-label="Verde profundo"></button>
+<input type="color" id="color" value="#00683f" aria-label="Color personalizado">
+</div>
+</div>
+<div class="panel">
+<h2>3. Contenido</h2>
+<label for="date">Fecha o encabezado superior</label><input id="date" value="29 DE NOVIEMBRE DE 2026">
+<label for="title">Título principal</label><textarea id="title" rows="3">Soberanía para nuestros pueblos, democracia para seguir transformando</textarea>
+<label for="subtitle">Subtítulo</label><input id="subtitle" value="DECLARACIÓN FINAL DEL COMITÉ CENTRAL">
+<div class="grid2">
+<div><label for="size">Tamaño del título</label><select id="size"><option value="large">Grande</option><option value="medium" selected>Mediano</option><option value="small">Pequeño</option></select></div>
+<div><label for="font">Tipografía</label><select id="font"><option>Arial</option><option>Georgia</option><option>Trebuchet MS</option></select></div>
+</div>
+<div class="check"><input id="showdate" type="checkbox" checked><label for="showdate">Mostrar fecha</label></div>
+</div>
+<div class="panel">
+<h2>4. Identidad institucional</h2>
+<div class="check"><input id="brand" type="checkbox" checked><label for="brand">Mostrar identificación inferior PS / 90 / Frente Amplio</label></div>
+<div class="check"><input id="line" type="checkbox" checked><label for="line">Mostrar línea superior</label></div>
+<p class="hint">El logo 90 de esta primera versión es una representación gráfica provisional. Para publicar la versión definitiva, conviene incorporar el archivo original del logo.</p>
+</div>
+</section>
+<section class="preview">
+<div class="panel">
+<h2>Vista previa</h2>
+<div class="canvas-wrap"><canvas id="canvas" width="1080" height="1350"></canvas></div>
+<div class="actions"><button class="primary" id="png">Descargar PNG</button><button class="secondary" id="jpg">Descargar JPG</button></div>
+<p class="hint" id="status" aria-live="polite">Los cambios se reflejan automáticamente. La imagen se genera en tu navegador.</p>
+</div>
+</section>
+</div>
+<footer>PS 90 Cartelería · Prototipo inicial</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d');
+let color='#00683f',format='portrait';
+function logo90(x,y,r){
+ ctx.fillStyle='#49ad70';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`900 ${r*1.05}px Arial`;ctx.fillText('90',x,y-r*.03);
+ ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();
+ ctx.fillStyle='#e31b32';ctx.beginPath();ctx.moveTo(x-r*.12,y+r*.82);ctx.lineTo(x+r*.12,y+r*.82);ctx.lineTo(x+r*.42,y+r*1.13);ctx.lineTo(x+r*.06,y+r*1.13);ctx.fill();
+ ctx.fillStyle='#1555a5';ctx.beginPath();ctx.moveTo(x+r*.12,y+r*.82);ctx.lineTo(x+r*.36,y+r*.82);ctx.lineTo(x+r*.64,y+r*1.13);ctx.lineTo(x+r*.35,y+r*1.13);ctx.fill();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x+r*.36,y+r*.82);ctx.lineTo(x+r*.60,y+r*.82);ctx.lineTo(x+r*.87,y+r*1.13);ctx.lineTo(x+r*.62,y+r*1.13);ctx.fill();ctx.restore();
+}
+function wrap(text,max,font){ctx.font=font;let lines=[],line='';for(const word of text.trim().split(/\s+/)){const t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);return lines}
+function draw(){
+ const W=1080,H=format==='square'?1080:format==='portrait'?1350:1920;canvas.width=W;canvas.height=H;ctx.fillStyle=color;ctx.fillRect(0,0,W,H);
+ const white=color.toLowerCase()==='#ffffff',ink=white?'#176b45':'#ffffff';
+ if($('line').checked){ctx.strokeStyle=white?'#176b45':'rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(28,122);ctx.lineTo(W-25,122);ctx.stroke()}
+ if($('showdate').checked){ctx.fillStyle=ink;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='500 27px Arial';ctx.fillText($('date').value.toUpperCase(),28,105)}
+ const brand=$('brand').checked,footer=brand?H*.17:0,center=(H-footer+135)/2;
+ let size=$('size').value==='large'?83:$('size').value==='small'?57:68,font=$('font').value,maxW=W-180;
+ let lines=wrap($('title').value,maxW,`800 ${size}px "${font}"`);if(lines.length>5){size*=.83;lines=wrap($('title').value,maxW,`800 ${size}px "${font}"`)}
+ const lh=size*1.18,total=Math.min(lines.length,6)*lh,sub=$('subtitle').value,subH=sub?42:0,start=center-(total+subH+38)/2;
+ ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font=`800 ${size}px "${font}"`;
+ lines.slice(0,6).forEach((line,i)=>ctx.fillText(line,W/2,start+size+i*lh));
+ if(sub){ctx.font=`400 30px "${font}"`;ctx.fillText(sub.toUpperCase(),W/2,start+total+48)}
+ if(brand){const fy=H-155;ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(0,fy-25,W,1);ctx.fillStyle='#e31b32';ctx.fillRect(W/2-295,fy-3,95,62);ctx.fillStyle='white';ctx.font='bold 47px Arial';ctx.textAlign='center';ctx.fillText('PS',W/2-247,fy+43);logo90(W/2-135,fy+28,37);ctx.textAlign='left';ctx.fillStyle=ink;ctx.font='bold 25px Arial';ctx.fillText('Partido Socialista de Uruguay',W/2-83,fy+20);ctx.font='20px Arial';ctx.fillText('Frente Amplio',W/2-83,fy+47)}
+}
+document.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>{format=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.color;$('color').value=color;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
+$('color').addEventListener('input',e=>{color=e.target.value;document.querySelectorAll('[data-color]').forEach(x=>x.classList.remove('active'));draw()});
+['date','title','subtitle','size','font','showdate','brand','line'].forEach(id=>$(id).addEventListener('input',draw));
+function download(type){const a=document.createElement('a');a.href=canvas.toDataURL(type,type==='image/jpeg'?.94:undefined);a.download='PS90-cartel.'+(type==='image/png'?'png':'jpg');a.click();$('status').textContent='Descarga iniciada.'}
+$('png').addEventListener('click',()=>download('image/png'));$('jpg').addEventListener('click',()=>download('image/jpeg'));draw();
+})();
+</script>
+</body>
+</html>
