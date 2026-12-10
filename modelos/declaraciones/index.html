@@ -7,7 +7,7 @@
 <style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#202820;background:#f2f5f2}
 *{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brandhead{display:flex;align-items:center;gap:12px}.brandhead img{width:54px;height:54px;object-fit:contain}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 h1{font-size:25px;margin:0}h1 span{color:#16804b}.sub{color:#68756c;font-size:13px;margin-top:5px}
 .tag{background:#176b45;color:white;border-radius:20px;padding:8px 12px;font-size:12px}
 .layout{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:18px;align-items:start}
@@ -30,7 +30,7 @@ footer{text-align:center;color:#748078;font-size:11px;padding:15px}
 </head>
 <body>
 <div class="wrap">
-<header><div class="brandhead"><img src="../../recursos/logo-ps90.png" alt="Logo oficial PS 90"><div><h1>PS 90 <span>CARTELERÍA</span></h1><div class="sub">Taller de diseño y comunicación · Rivera</div></div></div><div class="tag">PLANTILLA 01</div></header>
+<header><div><h1>PS 90 <span>CARTELERÍA</span></h1><div class="sub">Taller de diseño y comunicación · Rivera</div></div><div class="tag">PLANTILLA 01</div></header>
 <div class="layout">
 <section>
 <div class="panel">
@@ -51,11 +51,10 @@ footer{text-align:center;color:#748078;font-size:11px;padding:15px}
 </div>
 </div>
 <div class="panel">
-<h2>3. Contenido</h2>
+<h2>3. Contenido</h2><p class="hint">Podés mover el título y el subtítulo directamente sobre el cartel: hacé clic y arrastrá.</p>
 <label for="date">Fecha o encabezado superior</label><input id="date" value="29 DE NOVIEMBRE DE 2026">
 <label for="title">Título principal</label><textarea id="title" rows="3">Soberanía para nuestros pueblos, democracia para seguir transformando</textarea>
 <label for="subtitle">Subtítulo</label><input id="subtitle" value="DECLARACIÓN FINAL DEL COMITÉ CENTRAL">
-<label for="titleY">Posición vertical del título</label><input id="titleY" type="range" min="-180" max="180" value="0" step="5">
 <div class="grid2">
 <div><label for="size">Tamaño del título</label><select id="size"><option value="large">Grande</option><option value="medium" selected>Mediano</option><option value="small">Pequeño</option></select></div>
 <div><label for="font">Tipografía</label><select id="font"><option>Arial</option><option>Georgia</option><option>Trebuchet MS</option></select></div>
@@ -63,10 +62,17 @@ footer{text-align:center;color:#748078;font-size:11px;padding:15px}
 <div class="check"><input id="showdate" type="checkbox" checked><label for="showdate">Mostrar fecha</label></div>
 </div>
 <div class="panel">
-<h2>4. Identidad institucional</h2>
+<h2>4. Edición libre</h2>
+<label for="titleY">Posición vertical del título</label><input id="titleY" type="range" min="20" max="85" value="50">
+<label for="subtitleY">Posición vertical del subtítulo</label><input id="subtitleY" type="range" min="25" max="92" value="62">
+<label for="photo">Agregar fotografía</label><input id="photo" type="file" accept="image/*">
+<p class="hint">La fotografía se incorpora al fondo del cartel. Podés ajustar su encuadre arrastrando el cartel después de seleccionarla.</p>
+</div>
+<div class="panel">
+<h2>5. Identidad institucional</h2>
 <div class="check"><input id="brand" type="checkbox" checked><label for="brand">Mostrar identificación inferior PS / 90 / Frente Amplio</label></div>
 <div class="check"><input id="line" type="checkbox" checked><label for="line">Mostrar línea superior</label></div>
-<p class="hint">Se utiliza el archivo original del logo PS 90. La identidad del Partido Socialista y del Frente Amplio se mantiene en el pie institucional.</p>
+<p class="hint">Se utiliza el archivo original del logo oficial de PS 90.</p>
 </div>
 </section>
 <section class="preview">
@@ -83,30 +89,39 @@ footer{text-align:center;color:#748078;font-size:11px;padding:15px}
 <script>
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d');
-let color='#00683f',format='portrait';
-const logoImg=new Image();logoImg.src='../../recursos/logo-ps90.png';logoImg.onload=draw;
+let color='#00683f',format='portrait',photo=null,titleX=.5,titleY=.50,subX=.5,subY=.62,dragTarget=null;
+const officialLogo=new Image(); officialLogo.src='../../recursos/logo-ps90.png';
 function logo90(x,y,r){
- if(logoImg.complete && logoImg.naturalWidth) ctx.drawImage(logoImg,x-r,y-r,r*2,r*2);
+ if(officialLogo.complete && officialLogo.naturalWidth){
+   ctx.drawImage(officialLogo,x-r,y-r,r*2,r*2);
+ } else { ctx.fillStyle='#49ad70';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill(); }
 }
 function wrap(text,max,font){ctx.font=font;let lines=[],line='';for(const word of text.trim().split(/\s+/)){const t=line?line+' '+word:word;if(ctx.measureText(t).width>max&&line){lines.push(line);line=word}else line=t}if(line)lines.push(line);return lines}
 function draw(){
- const W=1080,H=format==='square'?1080:format==='portrait'?1350:1920;canvas.width=W;canvas.height=H;ctx.fillStyle=color;ctx.fillRect(0,0,W,H);
+ const W=1080,H=format==='square'?1080:format==='portrait'?1350:1920;canvas.width=W;canvas.height=H;ctx.fillStyle=color;ctx.fillRect(0,0,W,H); if(photo){const scale=Math.max(W/photo.width,H/photo.height),pw=photo.width*scale,ph=photo.height*scale;ctx.save();ctx.globalAlpha=.42;ctx.drawImage(photo,(W-pw)/2,(H-ph)/2,pw,ph);ctx.restore();}
  const white=color.toLowerCase()==='#ffffff',ink=white?'#176b45':'#ffffff';
  if($('line').checked){ctx.strokeStyle=white?'#176b45':'rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(28,122);ctx.lineTo(W-25,122);ctx.stroke()}
  if($('showdate').checked){ctx.fillStyle=ink;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='500 27px Arial';ctx.fillText($('date').value.toUpperCase(),28,105)}
- const brand=$('brand').checked,footer=brand?H*.17:0,center=(H-footer+135)/2;
+ const brand=$('brand').checked,footer=brand?H*.17:0,center=H*(Number($('titleY').value)/100);
  let size=$('size').value==='large'?83:$('size').value==='small'?57:68,font=$('font').value,maxW=W-180;
  let lines=wrap($('title').value,maxW,`800 ${size}px "${font}"`);if(lines.length>5){size*=.83;lines=wrap($('title').value,maxW,`800 ${size}px "${font}"`)}
- const lh=size*1.18,total=Math.min(lines.length,6)*lh,sub=$('subtitle').value,subH=sub?42:0,start=center-(total+subH+38)/2+Number($('titleY').value||0);
+ const lh=size*1.18,total=Math.min(lines.length,6)*lh,sub=$('subtitle').value,subH=sub?42:0,start=center-total/2;
  ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.font=`800 ${size}px "${font}"`;
- lines.slice(0,6).forEach((line,i)=>ctx.fillText(line,W/2,start+size+i*lh));
- if(sub){ctx.font=`400 30px "${font}"`;ctx.fillText(sub.toUpperCase(),W/2,start+total+48)}
+ lines.slice(0,6).forEach((line,i)=>ctx.fillText(line,W*titleX,start+size+i*lh));
+ if(sub){ctx.font=`400 30px "${font}"`;ctx.fillText(sub.toUpperCase(),W*subX,H*(Number($('subtitleY').value)/100))}
  if(brand){const fy=H-155;ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(0,fy-25,W,1);ctx.fillStyle='#e31b32';ctx.fillRect(W/2-295,fy-3,95,62);ctx.fillStyle='white';ctx.font='bold 47px Arial';ctx.textAlign='center';ctx.fillText('PS',W/2-247,fy+43);logo90(W/2-135,fy+28,37);ctx.textAlign='left';ctx.fillStyle=ink;ctx.font='bold 25px Arial';ctx.fillText('Partido Socialista de Uruguay',W/2-83,fy+20);ctx.font='20px Arial';ctx.fillText('Frente Amplio',W/2-83,fy+47)}
 }
 document.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>{format=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
 document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.color;$('color').value=color;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===b));draw()}));
 $('color').addEventListener('input',e=>{color=e.target.value;document.querySelectorAll('[data-color]').forEach(x=>x.classList.remove('active'));draw()});
-['date','title','subtitle','size','font','showdate','brand','line','titleY'].forEach(id=>$(id).addEventListener('input',draw));
+['date','title','subtitle','size','font','showdate','brand','line','titleY','subtitleY'].forEach(id=>$(id).addEventListener('input',draw));
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{photo=im;draw();URL.revokeObjectURL(u)};im.src=u;});
+function canvasPoint(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height};}
+canvas.style.cursor='grab';
+canvas.addEventListener('pointerdown',e=>{const p=canvasPoint(e);dragTarget=p.y<canvas.height*.78?'title':'subtitle';canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';});
+canvas.addEventListener('pointermove',e=>{if(!dragTarget)return;const p=canvasPoint(e);if(dragTarget==='title'){titleX=Math.max(.12,Math.min(.88,p.x/canvas.width));$('titleY').value=Math.max(20,Math.min(85,p.y/canvas.height*100));}else{subX=Math.max(.12,Math.min(.88,p.x/canvas.width));$('subtitleY').value=Math.max(25,Math.min(92,p.y/canvas.height*100));}draw();});
+canvas.addEventListener('pointerup',()=>{dragTarget=null;canvas.style.cursor='grab';});
+
 function download(type){const a=document.createElement('a');a.href=canvas.toDataURL(type,type==='image/jpeg'?.94:undefined);a.download='PS90-cartel.'+(type==='image/png'?'png':'jpg');a.click();$('status').textContent='Descarga iniciada.'}
 $('png').addEventListener('click',()=>download('image/png'));$('jpg').addEventListener('click',()=>download('image/jpeg'));draw();
 })();

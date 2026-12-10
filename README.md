@@ -1,13 +1,11 @@
 # PS 90 Cartelería
-
-Catálogo web y herramientas de diseño para PS 90 Rivera.
+Sitio estático para GitHub Pages.
 
 ## Publicación
-Preparado para GitHub Pages: rama `main`, carpeta raíz `/`.
+Subir el contenido de este paquete al repositorio, conservando las carpetas:
+- `index.html`
+- `modelos/declaraciones/index.html`
+- `recursos/logo-ps90.png`
 
-## Estructura
-- `index.html`: catálogo principal.
-- `modelos/declaraciones/index.html`: editor de declaraciones institucionales.
-- `recursos/logo-ps90.png`: logo original PS 90 con fondo exterior transparente.
-
-Subí los archivos y carpetas conservando esta estructura al repositorio `JHONNARIVERA/ps90-carteleria`.
+## Editor
+La plantilla Declaraciones permite cambiar formato, fondo, textos, tipografía, posición vertical y mover texto con el mouse o el dedo. También permite agregar una fotografía y exportar PNG/JPG.
